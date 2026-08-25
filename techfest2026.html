@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFest 2026 — Student Technology & Innovation Festival</title>
+    <meta name="description" content="One unforgettable day of technology, creativity, innovation and ideas. Build. Learn. Connect. Create the future.">
+    <meta property="og:title" content="TechFest 2026 — Student Technology & Innovation Festival">
+    <meta property="og:description" content="One unforgettable day of technology, creativity, innovation and ideas.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: rgba(255,255,255,0.03);
+            --bg-glass: rgba(255,255,255,0.05);
+            --border-glass: rgba(255,255,255,0.08);
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --accent-blue: #3b82f6;
+            --accent-violet: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --beginner: #10b981;
+            --intermediate: #f59e0b;
+            --advanced: #ef4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes live-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-gradient { background-size: 200% 200%; animation: gradient-shift 8s ease infinite; }
+        .animate-live { animation: live-pulse 2s infinite; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+        }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; border: none; transition: all 0.3s ease; text-decoration: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--accent-gradient); color: white;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4); }
+        .btn-secondary {
+            background: transparent; color: var(--text-primary);
+            border: 1px solid var(--border-glass);
+        }
+        .btn-secondary:hover { background: var(--bg-glass); border-color: rgba(255,255,255,0.2); }
+        .btn-sm { padding: 10px 20px; font-size: 0.85rem; border-radius: 8px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em;
+        }
+        .section-header p { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 0; transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--text-primary);
+        }
+        .nav-logo span { color: var(--accent-blue); }
+        .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-mobile-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
+        .nav-mobile-menu {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 10, 15, 0.98); z-index: 999;
+            flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+        }
+        .nav-mobile-menu.active { display: flex; }
+        .nav-mobile-menu a { color: var(--text-primary); text-decoration: none; font-size: 1.5rem; font-weight: 600; }
+        .nav-mobile-close { position: absolute; top: 24px; right: 24px; background: none; border: none; color: var(--text-primary); font-size: 2rem; cursor: pointer; }
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            position: relative; overflow: hidden; padding-top: 80px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+        }
+        .hero-particles { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+        .particle { position: absolute; border-radius: 50%; background: rgba(59, 130, 246, 0.3); filter: blur(1px); }
+        .hero-grid { position: absolute; inset: 0; z-index: 1; opacity: 0.03;
+            background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 100px;
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 32px;
+        }
+        .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan); }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem); font-weight: 700;
+            line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px;
+        }
+        .hero h1 .year { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--text-secondary); font-weight: 500; margin-bottom: 24px;
+        }
+        .hero-tagline { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-muted); max-width: 600px; margin-bottom: 40px; }
+        .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+        .hero-info-strip { display: flex; gap: 32px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-secondary); }
+        .hero-info-strip span { display: flex; align-items: center; gap: 8px; }
+        .countdown-section { padding: 80px 0; position: relative; }
+        .countdown-container { text-align: center; }
+        .countdown-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem; font-weight: 600; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--text-muted); margin-bottom: 32px;
+        }
+        .countdown-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .countdown-item {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 16px; padding: 24px 32px; min-width: 120px;
+        }
+        .countdown-item .number { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; display: block; line-height: 1; }
+        .countdown-item .label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px; }
+        .live-now { display: none; text-align: center; }
+        .live-now.active { display: block; }
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 16px 32px; border-radius: 100px;
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: #ef4444;
+        }
+        .live-badge .pulse { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; animation: live-pulse 2s infinite; }
+        .stats-section { padding: 60px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; text-align: center; }
+        .stat-item .number {
+            font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700;
+            background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .stat-item .label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 8px; }
+        .about-section { padding: 100px 0; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .about-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 40px 32px; transition: all 0.4s ease; cursor: default;
+        }
+        .about-card:hover {
+            transform: translateY(-8px); border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .about-card .icon {
+            width: 56px; height: 56px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 20px; background: rgba(59, 130, 246, 0.1);
+        }
+        .about-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 12px; }
+        .about-card p { color: var(--text-secondary); font-size: 0.95rem; }
+        .timeline-section { padding: 100px 0; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--border-glass); transform: translateX(-50%); }
+        .timeline-item { display: flex; margin-bottom: 40px; position: relative; }
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+        .timeline-item:nth-child(odd) .timeline-content { text-align: right; padding-right: 60px; padding-left: 0; }
+        .timeline-item:nth-child(even) .timeline-content { padding-left: 60px; }
+        .timeline-content { width: 50%; padding-right: 60px; }
+        .timeline-dot { position: absolute; left: 50%; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-blue); border: 3px solid var(--bg-primary); transform: translateX(-50%); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2); }
+        .timeline-time { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--accent-blue); letter-spacing: 0.05em; margin-bottom: 4px; }
+        .timeline-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; }
+        .timeline-desc { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
+        .speakers-section { padding: 100px 0; }
+        .speakers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .speaker-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+        }
+        .speaker-card:hover { transform: translateY(-8px); border-color: rgba(139, 92, 246, 0.3); }
+        .speaker-image {
+            width: 100%; height: 280px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2));
+            display: flex; align-items: center; justify-content: center; font-size: 4rem;
+        }
+        .speaker-info { padding: 24px; }
+        .speaker-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; }
+        .speaker-info .role { color: var(--accent-violet); font-size: 0.9rem; font-weight: 500; margin-top: 4px; }
+        .speaker-info .company { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; }
+        .speaker-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .tag { padding: 4px 12px; border-radius: 100px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass); font-size: 0.75rem; color: var(--text-secondary); }
+        .workshops-section { padding: 100px 0; }
+        .workshop-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; }
+        .workshop-tab {
+            padding: 12px 24px; border-radius: 100px; background: var(--bg-glass);
+            border: 1px solid var(--border-glass); color: var(--text-secondary);
+            font-weight: 500; cursor: pointer; transition: all 0.3s; font-family: inherit; font-size: 0.9rem;
+        }
+        .workshop-tab.active, .workshop-tab:hover { background: var(--bg-glass); color: var(--text-primary); border-color: rgba(59, 130, 246, 0.4); }
+        .workshop-tab.active { box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
+        .workshops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+        .workshop-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 32px; transition: all 0.4s ease;
+        }
+        .workshop-card:hover { border-color: rgba(59, 130, 246, 0.3); transform: translateY(-4px); }
+        .workshop-level { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 100px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+        .level-beginner { background: rgba(16, 185, 129, 0.1); color: var(--beginner); }
+        .level-intermediate { background: rgba(245, 158, 11, 0.1); color: var(--intermediate); }
+        .level-advanced { background: rgba(239, 68, 68, 0.1); color: var(--advanced); }
+        .workshop-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+        .workshop-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+        .workshop-card p { color: var(--text-secondary); font-size: 0.9rem; }
+        .projects-section { padding: 100px 0; }
+        .project-filters { display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; }
+        .project-filter {
+            padding: 10px 20px; border-radius: 100px; background: transparent;
+            border: 1px solid var(--border-glass); color: var(--text-secondary);
+            font-weight: 500; cursor: pointer; transition: all 0.3s; font-family: inherit; font-size: 0.85rem;
+        }
+        .project-filter.active, .project-filter:hover { background: var(--bg-glass); color: var(--text-primary); border-color: var(--accent-blue); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+        .project-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .project-card:hover { transform: translateY(-8px); border-color: rgba(6, 182, 212, 0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .project-image {
+            width: 100%; height: 200px;
+            background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(139,92,246,0.15));
+            display: flex; align-items: center; justify-content: center; font-size: 3rem;
+        }
+        .project-info { padding: 24px; }
+        .project-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; }
+        .project-team { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; }
+        .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .project-tag { padding: 4px 10px; border-radius: 6px; background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); font-size: 0.75rem; font-weight: 500; }
+        .project-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+        .project-links { display: flex; gap: 12px; }
+        .challenges-section { padding: 100px 0; }
+        .challenges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .challenge-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 32px; transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .challenge-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-gradient); opacity: 0; transition: opacity 0.3s; }
+        .challenge-card:hover::before { opacity: 1; }
+        .challenge-card:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.3); }
+        .challenge-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .challenge-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+        .challenge-meta { display: flex; gap: 16px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+        .challenge-card p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+        .challenge-points { display: inline-block; padding: 6px 14px; border-radius: 8px; background: rgba(245, 158, 11, 0.1); color: var(--warning); font-size: 0.85rem; font-weight: 600; }
+        .leaderboard-section { padding: 100px 0; }
+        .leaderboard-table {
+            width: 100%; max-width: 700px; margin: 0 auto;
+            background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 20px; overflow: hidden;
+        }
+        .leaderboard-row { display: grid; grid-template-columns: 60px 1fr 100px; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border-glass); transition: background 0.2s; }
+        .leaderboard-row:hover { background: rgba(255,255,255,0.02); }
+        .leaderboard-row.header { background: rgba(255,255,255,0.03); font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+        .rank { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; }
+        .rank-1 { color: #fbbf24; }
+        .rank-2 { color: #a0a0b0; }
+        .rank-3 { color: #cd7f32; }
+        .team-name { font-weight: 600; }
+        .team-points { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent-blue); text-align: right; }
+        .awards-section { padding: 100px 0; }
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .award-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 32px; transition: all 0.4s ease; text-align: center;
+        }
+        .award-card:hover { transform: translateY(-4px); border-color: rgba(251, 191, 36, 0.3); box-shadow: 0 10px 30px rgba(251, 191, 36, 0.05); }
+        .award-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .award-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .award-card p { color: var(--text-secondary); font-size: 0.9rem; }
+        .voting-section { padding: 100px 0; }
+        .voting-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .vote-card { background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 20px; padding: 28px; transition: all 0.4s ease; }
+        .vote-card:hover { border-color: rgba(239, 68, 68, 0.3); }
+        .vote-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .vote-card .team { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px; }
+        .vote-btn {
+            width: 100%; padding: 12px; background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; border-radius: 12px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: inherit;
+        }
+        .vote-btn:hover { background: rgba(239, 68, 68, 0.2); transform: scale(1.02); }
+        .vote-btn.voted { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: var(--success); cursor: default; }
+        .vote-btn.voted:hover { transform: none; }
+        .faq-section { padding: 100px 0; }
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+        .faq-question {
+            width: 100%; padding: 24px; background: none; border: none;
+            color: var(--text-primary); text-align: left; font-family: inherit;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-question::after { content: '+'; font-size: 1.5rem; color: var(--text-muted); transition: transform 0.3s; }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text-secondary); font-size: 0.95rem; }
+        .faq-item.active .faq-answer { max-height: 300px; padding: 0 24px 24px 24px; }
+        .sponsors-section { padding: 100px 0; }
+        .sponsors-grid { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; opacity: 0.5; }
+        .sponsor-logo {
+            width: 140px; height: 60px; background: var(--bg-glass);
+            border: 1px solid var(--border-glass); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; color: var(--text-muted); font-weight: 600;
+        }
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; padding: 24px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--bg-secondary); border: 1px solid var(--border-glass);
+            border-radius: 24px; width: 100%; max-width: 600px;
+            max-height: 90vh; overflow-y: auto; padding: 40px; position: relative;
+        }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
+        .modal h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; }
+        .modal-subtitle { color: var(--text-secondary); margin-bottom: 32px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; color: var(--text-secondary); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 14px 16px; background: var(--bg-glass);
+            border: 1px solid var(--border-glass); border-radius: 12px;
+            color: var(--text-primary); font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-blue); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .checkbox-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .checkbox-item {
+            display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px;
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .checkbox-item:hover { border-color: rgba(59, 130, 246, 0.3); }
+        .checkbox-item input { width: auto; }
+        .checkbox-item span { font-size: 0.9rem; }
+        .step-indicator { display: flex; gap: 8px; margin-bottom: 32px; }
+        .step-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+        }
+        .step-dot.active { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+        .step-dot.completed { background: var(--success); color: white; border-color: var(--success); }
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: fade-up 0.4s ease; }
+        .form-nav { display: flex; justify-content: space-between; margin-top: 32px; }
+        .success-message { text-align: center; padding: 40px 0; }
+        .success-message .icon {
+            width: 80px; height: 80px; border-radius: 50%; background: rgba(16, 185, 129, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin: 0 auto 24px;
+        }
+        .footer { padding: 80px 0 40px; border-top: 1px solid var(--border-glass); }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; margin-bottom: 48px; }
+        .footer-brand .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+        .footer-brand p { color: var(--text-secondary); font-size: 0.9rem; }
+        .footer-links h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--text-primary); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--border-glass); font-size: 0.85rem; color: var(--text-muted); }
+        .mobile-bottom-nav {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(10, 10, 15, 0.95); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-glass); z-index: 999; padding: 8px 0;
+        }
+        .mobile-bottom-nav .nav-items { display: flex; justify-content: space-around; }
+        .mobile-bottom-nav .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            padding: 8px 12px; color: var(--text-muted); text-decoration: none;
+            font-size: 0.7rem; transition: color 0.2s;
+        }
+        .mobile-bottom-nav .nav-item.active, .mobile-bottom-nav .nav-item:hover { color: var(--accent-blue); }
+        .mobile-bottom-nav .nav-item .icon { font-size: 1.25rem; }
+        .event-banner {
+            display: none; position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(239, 68, 68, 0.95); color: white; z-index: 1001;
+            padding: 12px; text-align: center; font-weight: 600; font-size: 0.9rem;
+        }
+        .event-banner.active { display: block; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .panel-section { padding: 100px 0; }
+        .panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; margin-bottom: 32px; }
+        .panel-card { background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 16px; padding: 24px; text-align: center; }
+        .panel-avatar {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(139,92,246,0.3));
+            margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem;
+        }
+        .panel-card h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; margin-bottom: 4px; }
+        .panel-card .role { color: var(--text-muted); font-size: 0.85rem; }
+        .final-cta { padding: 120px 0; text-align: center; position: relative; overflow: hidden; }
+        .final-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 70%); }
+        .final-cta h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; margin-bottom: 20px; position: relative; z-index: 1; }
+        .final-cta p { color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; position: relative; z-index: 1; }
+        .final-cta .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: block; }
+            .hero-ctas { flex-direction: column; }
+            .hero-ctas .btn { width: 100%; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; }
+            .timeline-item:nth-child(odd) .timeline-content, .timeline-item:nth-child(even) .timeline-content { width: 100%; padding-left: 50px; padding-right: 0; text-align: left; }
+            .timeline-dot { left: 20px; transform: none; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .mobile-bottom-nav { display: block; }
+            body { padding-bottom: 70px; }
+            .checkbox-group { grid-template-columns: 1fr; }
+            .countdown-item { min-width: 80px; padding: 16px 20px; }
+            .countdown-item .number { font-size: 2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Event Day Banner -->
+    <div class="event-banner" id="eventBanner">
+        🔴 TECHFEST IS LIVE NOW — Check the schedule for current sessions
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">TECH<span>FEST</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#workshops">Workshops</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#challenges">Challenges</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Register</button></li>
+            </ul>
+            <button class="nav-mobile-toggle" onclick="toggleMobileNav()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Menu -->
+    <div class="nav-mobile-menu" id="mobileNav">
+        <button class="nav-mobile-close" onclick="toggleMobileNav()">×</button>
+        <a href="#about" onclick="toggleMobileNav()">About</a>
+        <a href="#schedule" onclick="toggleMobileNav()">Schedule</a>
+        <a href="#workshops" onclick="toggleMobileNav()">Workshops</a>
+        <a href="#speakers" onclick="toggleMobileNav()">Speakers</a>
+        <a href="#projects" onclick="toggleMobileNav()">Projects</a>
+        <a href="#challenges" onclick="toggleMobileNav()">Challenges</a>
+        <a href="#awards" onclick="toggleMobileNav()">Awards</a>
+        <a href="#faq" onclick="toggleMobileNav()">FAQ</a>
+        <button class="btn btn-primary" onclick="toggleMobileNav(); openModal('registerModal')">Register Now</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Student Technology & Innovation Festival
+                </div>
+                <h1>TECHFEST <span class="year">2026</span></h1>
+                <p class="hero-subtitle">BUILD. LEARN. CONNECT. CREATE THE FUTURE.</p>
+                <p class="hero-tagline">One unforgettable day of technology, creativity, innovation and ideas — bringing students, developers, entrepreneurs and technology professionals together under one roof.</p>
+                <div class="hero-ctas">
+                    <button class="btn btn-primary" onclick="openModal('registerModal')">
+                        <span>🚀</span> Register for TechFest
+                    </button>
+                    <a href="#projects" class="btn btn-secondary">Explore the Event</a>
+                </div>
+                <div class="hero-info-strip">
+                    <span><span class="icon">📅</span> March 15, 2026</span>
+                    <span><span class="icon">📍</span> Nairobi School, Kenya</span>
+                    <span><span class="icon">⏰</span> 8:00 AM — 6:00 PM</span>
+                    <span><span class="icon">👥</span> Open to All Students</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section">
+        <div class="container">
+            <div class="countdown-container" id="countdownContainer">
+                <p class="countdown-label">The Countdown Is On</p>
+                <div class="countdown-grid" id="countdownGrid">
+                    <div class="countdown-item">
+                        <span class="number gradient-text" id="days">00</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number gradient-text" id="hours">00</span>
+                        <span class="label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number gradient-text" id="minutes">00</span>
+                        <span class="label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number gradient-text" id="seconds">00</span>
+                        <span class="label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+            <div class="live-now" id="liveNow">
+                <div class="live-badge">
+                    <span class="pulse"></span>
+                    LIVE NOW
+                </div>
+                <p style="margin-top: 24px; color: var(--text-secondary); font-size: 1.1rem;">TechFest is happening right now. Join us!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="number" data-target="150">0</div>
+                    <div class="label">Students</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="number" data-target="35">0</div>
+                    <div class="label">Projects</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="number" data-target="12">0</div>
+                    <div class="label">Workshops</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="number" data-target="10">0</div>
+                    <div class="label">Speakers</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="number" data-target="10">0</div>
+                    <div class="label">Awards</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="number" data-target="1">0</div>
+                    <div class="label">Unforgettable Day</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>More Than a <span class="gradient-text">Coding Event</span></h2>
+                <p>TechFest brings together technology, creativity, innovation, education, entrepreneurship, competition, and community in one extraordinary day.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card reveal">
+                    <div class="icon">💡</div>
+                    <h3>Inspire</h3>
+                    <p>Hear from people building the future. Industry speakers, founders, engineers, and AI practitioners share their journeys.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="icon">📚</div>
+                    <h3>Learn</h3>
+                    <p>Develop new technical skills through hands-on workshops designed for beginners, intermediate, and advanced students.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="icon">🎯</div>
+                    <h3>Showcase</h3>
+                    <p>Present what you've already built. From websites and apps to AI systems and hardware — show the world your work.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="icon">⚡</div>
+                    <h3>Compete</h3>
+                    <p>Take on fast-paced challenges. Speed coding, debugging battles, UI design duels, and cybersecurity puzzles.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="icon">🤝</div>
+                    <h3>Connect</h3>
+                    <p>Meet people from the technology ecosystem. Engineers, entrepreneurs, designers, mentors, and university students.</p>
+                </div>
+                <div class="about-card reveal">
+                    <div class="icon">🏆</div>
+                    <h3>Celebrate</h3>
+                    <p>Recognize exceptional student work. Awards ceremony celebrating innovation, technical achievement, and creativity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section" id="schedule">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Your <span class="gradient-text">Journey</span></h2>
+                <p>One day. A lifetime of inspiration. Here's how TechFest unfolds.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">08:00</div>
+                        <div class="timeline-title">Registration & Check-in</div>
+                        <div class="timeline-desc">Pick up your materials and meet the team</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">08:30</div>
+                        <div class="timeline-title">Opening Ceremony</div>
+                        <div class="timeline-desc">Welcome to TechFest 2026</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">09:00</div>
+                        <div class="timeline-title">Keynote Address</div>
+                        <div class="timeline-desc">Hear from a leading technology innovator</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">09:30</div>
+                        <div class="timeline-title">Workshops Begin</div>
+                        <div class="timeline-desc">Hands-on sessions across all skill levels</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">11:00</div>
+                        <div class="timeline-title">Tech Challenges</div>
+                        <div class="timeline-desc">Speed coding, debugging, and design battles</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">12:00</div>
+                        <div class="timeline-title">Project Expo Opens</div>
+                        <div class="timeline-desc">Explore student projects and innovations</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">13:00</div>
+                        <div class="timeline-title">Lunch & Networking</div>
+                        <div class="timeline-desc">Connect with speakers, mentors, and peers</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">14:00</div>
+                        <div class="timeline-title">Workshops + Project Showcase</div>
+                        <div class="timeline-desc">Advanced sessions and live project demos</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">15:30</div>
+                        <div class="timeline-title">Industry Panel</div>
+                        <div class="timeline-desc">Ask the people who do it every day</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">16:15</div>
+                        <div class="timeline-title">Final Showcase</div>
+                        <div class="timeline-desc">Top projects present to everyone</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">17:00</div>
+                        <div class="timeline-title">Awards Ceremony</div>
+                        <div class="timeline-desc">Celebrating the best of TechFest 2026</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">17:45</div>
+                        <div class="timeline-title">Closing</div>
+                        <div class="timeline-desc">See you next year!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speakers -->
+    <section class="speakers-section" id="speakers">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>People Building the <span class="gradient-text">Future</span></h2>
+                <p>Learn from industry leaders, founders, engineers, and creators who are shaping tomorrow.</p>
+            </div>
+            <div class="speakers-grid">
+                <div class="speaker-card reveal">
+                    <div class="speaker-image">👩‍💻</div>
+                    <div class="speaker-info">
+                        <h3>Dr. Amina Ochieng</h3>
+                        <div class="role">AI Research Lead</div>
+                        <div class="company">Google Research</div>
+                        <div class="speaker-tags">
+                            <span class="tag">Artificial Intelligence</span>
+                            <span class="tag">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-card reveal">
+                    <div class="speaker-image">👨‍💼</div>
+                    <div class="speaker-info">
+                        <h3>James Mwangi</h3>
+                        <div class="role">Founder & CEO</div>
+                        <div class="company">TechStart Africa</div>
+                        <div class="speaker-tags">
+                            <span class="tag">Entrepreneurship</span>
+                            <span class="tag">Startups</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-card reveal">
+                    <div class="speaker-image">👩‍🔬</div>
+                    <div class="speaker-info">
+                        <h3>Sarah Kimani</h3>
+                        <div class="role">Senior Software Engineer</div>
+                        <div class="company">Microsoft</div>
+                        <div class="speaker-tags">
+                            <span class="tag">Cloud Computing</span>
+                            <span class="tag">Web Development</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-card reveal">
+                    <div class="speaker-image">👨‍💻</div>
+                    <div class="speaker-info">
+                        <h3>David Omondi</h3>
+                        <div class="role">Cybersecurity Specialist</div>
+                        <div class="company">Safaricom</div>
+                        <div class="speaker-tags">
+                            <span class="tag">Cybersecurity</span>
+                            <span class="tag">Ethical Hacking</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-card reveal">
+                    <div class="speaker-image">👩‍🎨</div>
+                    <div class="speaker-info">
+                        <h3>Zara Hassan</h3>
+                        <div class="role">Product Designer</div>
+                        <div class="company">Andela</div>
+                        <div class="speaker-tags">
+                            <span class="tag">UI/UX Design</span>
+                            <span class="tag">Product Strategy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-card reveal">
+                    <div class="speaker-image">👨‍🔧</div>
+                    <div class="speaker-info">
+                        <h3>Peter Njoroge</h3>
+                        <div class="role">Robotics Engineer</div>
+                        <div class="company">IBM Research</div>
+                        <div class="speaker-tags">
+                            <span class="tag">Robotics</span>
+                            <span class="tag">IoT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshops -->
+    <section class="workshops-section" id="workshops">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Hands-On <span class="gradient-text">Workshops</span></h2>
+                <p>Learn by doing. Choose from beginner-friendly introductions to advanced technical deep-dives.</p>
+            </div>
+            <div class="workshop-tabs reveal">
+                <button class="workshop-tab active" onclick="filterWorkshops('all', this)">All Workshops</button>
+                <button class="workshop-tab" onclick="filterWorkshops('beginner', this)">🟢 Beginner</button>
+                <button class="workshop-tab" onclick="filterWorkshops('intermediate', this)">🟡 Intermediate</button>
+                <button class="workshop-tab" onclick="filterWorkshops('advanced', this)">🔴 Advanced</button>
+            </div>
+            <div class="workshops-grid" id="workshopsGrid">
+                <div class="workshop-card reveal" data-level="beginner">
+                    <span class="workshop-level level-beginner">● Beginner</span>
+                    <h3>Your First Website</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 60 min</span>
+                        <span>📍 Lab 1</span>
+                        <span>👤 Sarah Kimani</span>
+                    </div>
+                    <p>Build your first live website using HTML and CSS. No experience required.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="beginner">
+                    <span class="workshop-level level-beginner">● Beginner</span>
+                    <h3>Introduction to Python</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 90 min</span>
+                        <span>📍 Lab 2</span>
+                        <span>👤 David Omondi</span>
+                    </div>
+                    <p>Learn the basics of Python programming with hands-on exercises.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="beginner">
+                    <span class="workshop-level level-beginner">● Beginner</span>
+                    <h3>GitHub for Beginners</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 45 min</span>
+                        <span>📍 Lab 3</span>
+                        <span>👤 Peter Njoroge</span>
+                    </div>
+                    <p>Learn version control and collaborate on code with Git and GitHub.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="intermediate">
+                    <span class="workshop-level level-intermediate">● Intermediate</span>
+                    <h3>Build a Full-Stack Web App</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 90 min</span>
+                        <span>📍 Lab 1</span>
+                        <span>👤 James Mwangi</span>
+                    </div>
+                    <p>Create a complete web application with frontend, backend, and database.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="intermediate">
+                    <span class="workshop-level level-intermediate">● Intermediate</span>
+                    <h3>React Fundamentals</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 75 min</span>
+                        <span>📍 Lab 2</span>
+                        <span>👤 Zara Hassan</span>
+                    </div>
+                    <p>Master component-based UI development with React.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="intermediate">
+                    <span class="workshop-level level-intermediate">● Intermediate</span>
+                    <h3>APIs Explained</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 60 min</span>
+                        <span>📍 Lab 3</span>
+                        <span>👤 Sarah Kimani</span>
+                    </div>
+                    <p>Understand how APIs work and build your own REST API.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="advanced">
+                    <span class="workshop-level level-advanced">● Advanced</span>
+                    <h3>Building with LLM APIs</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 90 min</span>
+                        <span>📍 Lab 1</span>
+                        <span>👤 Dr. Amina Ochieng</span>
+                    </div>
+                    <p>Integrate OpenAI and other LLMs into your applications.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="advanced">
+                    <span class="workshop-level level-advanced">● Advanced</span>
+                    <h3>Cybersecurity Deep Dive</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 75 min</span>
+                        <span>📍 Lab 2</span>
+                        <span>👤 David Omondi</span>
+                    </div>
+                    <p>Explore penetration testing, vulnerabilities, and defense strategies.</p>
+                </div>
+                <div class="workshop-card reveal" data-level="advanced">
+                    <span class="workshop-level level-advanced">● Advanced</span>
+                    <h3>AI Agents & Automation</h3>
+                    <div class="workshop-meta">
+                        <span>⏱ 90 min</span>
+                        <span>📍 Lab 3</span>
+                        <span>👤 Dr. Amina Ochieng</span>
+                    </div>
+                    <p>Build autonomous AI agents that can perform complex tasks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Project <span class="gradient-text">Expo</span></h2>
+                <p>See what students are building. From AI assistants to mobile apps, games to social impact solutions.</p>
+            </div>
+            <div class="project-filters reveal">
+                <button class="project-filter active" onclick="filterProjects('all', this)">All</button>
+                <button class="project-filter" onclick="filterProjects('ai', this)">AI</button>
+                <button class="project-filter" onclick="filterProjects('web', this)">Web</button>
+                <button class="project-filter" onclick="filterProjects('mobile', this)">Mobile</button>
+                <button class="project-filter" onclick="filterProjects('games', this)">Games</button>
+                <button class="project-filter" onclick="filterProjects('social', this)">Social Impact</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
+                <div class="project-card reveal" data-category="ai">
+                    <div class="project-image">🤖</div>
+                    <div class="project-info">
+                        <h3>StudyBot</h3>
+                        <div class="project-team">Team ByteForce — John, Jane, Alex</div>
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Education</span>
+                        </div>
+                        <p class="project-desc">AI-powered study assistant that generates personalized quizzes and explanations.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-secondary">View Project</a>
+                            <a href="#" class="btn btn-sm btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card reveal" data-category="web">
+                    <div class="project-image">🌐</div>
+                    <div class="project-info">
+                        <h3>EcoTrack</h3>
+                        <div class="project-team">Team GreenCode — Mary, Peter</div>
+                        <div class="project-tags">
+                            <span class="project-tag">Web</span>
+                            <span class="project-tag">Social Impact</span>
+                        </div>
+                        <p class="project-desc">Platform tracking carbon footprint for schools and suggesting reductions.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-secondary">View Project</a>
+                            <a href="#" class="btn btn-sm btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card reveal" data-category="mobile">
+                    <div class="project-image">📱</div>
+                    <div class="project-info">
+                        <h3>MediConnect</h3>
+                        <div class="project-team">Team HealthTech — Alice, Bob, Carol</div>
+                        <div class="project-tags">
+                            <span class="project-tag">Mobile</span>
+                            <span class="project-tag">Health</span>
+                        </div>
+                        <p class="project-desc">Mobile app connecting rural communities with healthcare resources.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-secondary">View Project</a>
+                            <a href="#" class="btn btn-sm btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card reveal" data-category="games">
+                    <div class="project-image">🎮</div>
+                    <div class="project-info">
+                        <h3>AfroQuest</h3>
+                        <div class="project-team">Team PixelForge — Tom, Jerry</div>
+                        <div class="project-tags">
+                            <span class="project-tag">Games</span>
+                            <span class="project-tag">Unity</span>
+                        </div>
+                        <p class="project-desc">Adventure game exploring African history and mythology.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-secondary">View Project</a>
+                            <a href="#" class="btn btn-sm btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card reveal" data-category="ai">
+                    <div class="project-image">🧠</div>
+                    <div class="project-info">
+                        <h3>SignSpeak</h3>
+                        <div class="project-team">Team AccessAll — Grace, Henry</div>
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Accessibility</span>
+                        </div>
+                        <p class="project-desc">Real-time sign language translation using computer vision.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-secondary">View Project</a>
+                            <a href="#" class="btn btn-sm btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card reveal" data-category="social">
+                    <div class="project-image">🌍</div>
+                    <div class="project-info">
+                        <h3>WaterWatch</h3>
+                        <div class="project-team">Team Aqua — Diana, Eric, Fiona</div>
+                        <div class="project-tags">
+                            <span class="project-tag">IoT</span>
+                            <span class="project-tag">Social Impact</span>
+                        </div>
+                        <p class="project-desc">IoT system monitoring water quality in local communities.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-secondary">View Project</a>
+                            <a href="#" class="btn btn-sm btn-secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges -->
+    <section class="challenges-section" id="challenges">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Tech <span class="gradient-text">Challenges</span></h2>
+                <p>Quick, fun competitions. Test your skills and climb the leaderboard.</p>
+            </div>
+            <div class="challenges-grid">
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon">⚡</div>
+                    <h3>Speed Coding</h3>
+                    <div class="challenge-meta">
+                        <span>⏱ 15 min</span>
+                        <span>📍 Main Hall</span>
+                        <span>🏆 100 pts</span>
+                    </div>
+                    <p>Solve programming problems before time runs out. Fastest correct solution wins.</p>
+                    <span class="challenge-points">100 Points</span>
+                </div>
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon">🐛</div>
+                    <h3>Debug the Code</h3>
+                    <div class="challenge-meta">
+                        <span>⏱ 20 min</span>
+                        <span>📍 Lab 2</span>
+                        <span>🏆 80 pts</span>
+                    </div>
+                    <p>Find and fix bugs in broken code. Test your debugging skills under pressure.</p>
+                    <span class="challenge-points">80 Points</span>
+                </div>
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon">🎨</div>
+                    <h3>UI Battle</h3>
+                    <div class="challenge-meta">
+                        <span>⏱ 30 min</span>
+                        <span>📍 Design Studio</span>
+                        <span>🏆 90 pts</span>
+                    </div>
+                    <p>Recreate a design in limited time. Judged on accuracy and creativity.</p>
+                    <span class="challenge-points">90 Points</span>
+                </div>
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon">🤖</div>
+                    <h3>AI Challenge</h3>
+                    <div class="challenge-meta">
+                        <span>⏱ 25 min</span>
+                        <span>📍 Lab 1</span>
+                        <span>🏆 120 pts</span>
+                    </div>
+                    <p>Use AI tools to solve a real-world problem creatively and effectively.</p>
+                    <span class="challenge-points">120 Points</span>
+                </div>
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon">🔐</div>
+                    <h3>Cyber Challenge</h3>
+                    <div class="challenge-meta">
+                        <span>⏱ 20 min</span>
+                        <span>📍 Lab 3</span>
+                        <span>🏆 100 pts</span>
+                    </div>
+                    <p>Solve beginner-friendly cybersecurity puzzles and capture the flag.</p>
+                    <span class="challenge-points">100 Points</span>
+                </div>
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon">🧠</div>
+                    <h3>Tech Trivia</h3>
+                    <div class="challenge-meta">
+                        <span>⏱ 15 min</span>
+                        <span>📍 Main Hall</span>
+                        <span>🏆 60 pts</span>
+                    </div>
+                    <p>Test your knowledge of technology history, concepts, and trends.</p>
+                    <span class="challenge-points">60 Points</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Live <span class="gradient-text">Leaderboard</span></h2>
+                <p>Real-time rankings. Who's dominating the challenges?</p>
+            </div>
+            <div class="leaderboard-table reveal">
+                <div class="leaderboard-row header">
+                    <div>Rank</div>
+                    <div>Team</div>
+                    <div>Points</div>
+                </div>
+                <div class="leaderboard-row">
+                    <div class="rank rank-1">01</div>
+                    <div class="team-name">ByteForce</div>
+                    <div class="team-points">920</div>
+                </div>
+                <div class="leaderboard-row">
+                    <div class="rank rank-2">02</div>
+                    <div class="team-name">CodeCats</div>
+                    <div class="team-points">875</div>
+                </div>
+                <div class="leaderboard-row">
+                    <div class="rank rank-3">03</div>
+                    <div class="team-name">Null Pointers</div>
+                    <div class="team-points">840</div>
+                </div>
+                <div class="leaderboard-row">
+                    <div class="rank">04</div>
+                    <div class="team-name">PixelForge</div>
+                    <div class="team-points">765</div>
+                </div>
+                <div class="leaderboard-row">
+                    <div class="rank">05</div>
+                    <div class="team-name">GreenCode</div>
+                    <div class="team-points">720</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Panel -->
+    <section class="panel-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Ask the People Who <span class="gradient-text">Do It</span></h2>
+                <p>What does a software engineer actually do? How do you get your first internship? How do you start a technology company? Our panel has answers.</p>
+            </div>
+            <div class="panel-grid reveal">
+                <div class="panel-card">
+                    <div class="panel-avatar">👩‍💻</div>
+                    <h4>Dr. Amina Ochieng</h4>
+                    <div class="role">AI Research Lead, Google</div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-avatar">👨‍💼</div>
+                    <h4>James Mwangi</h4>
+                    <div class="role">Founder, TechStart Africa</div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-avatar">👩‍🔬</div>
+                    <h4>Sarah Kimani</h4>
+                    <div class="role">Senior Engineer, Microsoft</div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-avatar">👨‍💻</div>
+                    <h4>David Omondi</h4>
+                    <div class="role">Cybersecurity, Safaricom</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 32px;">
+                <button class="btn btn-primary" onclick="openModal('questionModal')">Submit a Question</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="awards-section" id="awards">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The TechFest <span class="gradient-text">Awards</span></h2>
+                <p>Celebrating exceptional student work across every dimension of technology.</p>
+            </div>
+            <div class="awards-grid">
+                <div class="award-card reveal">
+                    <div class="award-icon">🏆</div>
+                    <h3>Best Overall Project</h3>
+                    <p>The project that excels across all criteria — innovation, technical skill, and impact.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">💡</div>
+                    <h3>Most Innovative</h3>
+                    <p>The most creative and original solution to a meaningful problem.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🤖</div>
+                    <h3>Best AI Project</h3>
+                    <p>Outstanding use of artificial intelligence or machine learning.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🎨</div>
+                    <h3>Best UI/UX</h3>
+                    <p>Exceptional design thinking and user experience.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🌍</div>
+                    <h3>Best Social Impact</h3>
+                    <p>Technology that makes a real difference in people's lives.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🔐</div>
+                    <h3>Best Cybersecurity</h3>
+                    <p>Innovative approaches to security and privacy.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🚀</div>
+                    <h3>Most Promising Startup</h3>
+                    <p>The project with the highest potential as a real business.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🎤</div>
+                    <h3>Best Pitch</h3>
+                    <p>The team that presented their idea with the most clarity and passion.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">🌱</div>
+                    <h3>Best Beginner Project</h3>
+                    <p>Outstanding work from first-time builders.</p>
+                </div>
+                <div class="award-card reveal">
+                    <div class="award-icon">❤️</div>
+                    <h3>People's Choice</h3>
+                    <p>Voted by attendees as their favorite project of the day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- People's Choice Voting -->
+    <section class="voting-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>❤️ People's <span class="gradient-text">Choice</span></h2>
+                <p>You decide. Vote for your favorite project. One vote per attendee.</p>
+            </div>
+            <div class="voting-grid">
+                <div class="vote-card reveal">
+                    <h3>StudyBot</h3>
+                    <div class="team">Team ByteForce</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">AI-powered study assistant with personalized quizzes.</p>
+                    <button class="vote-btn" onclick="vote(this)">❤️ Vote for This Project</button>
+                </div>
+                <div class="vote-card reveal">
+                    <h3>EcoTrack</h3>
+                    <div class="team">Team GreenCode</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Carbon footprint tracking for schools.</p>
+                    <button class="vote-btn" onclick="vote(this)">❤️ Vote for This Project</button>
+                </div>
+                <div class="vote-card reveal">
+                    <h3>MediConnect</h3>
+                    <div class="team">Team HealthTech</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Healthcare resource connector for rural areas.</p>
+                    <button class="vote-btn" onclick="vote(this)">❤️ Vote for This Project</button>
+                </div>
+                <div class="vote-card reveal">
+                    <h3>AfroQuest</h3>
+                    <div class="team">Team PixelForge</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">African history adventure game.</p>
+                    <button class="vote-btn" onclick="vote(this)">❤️ Vote for This Project</button>
+                </div>
+                <div class="vote-card reveal">
+                    <h3>SignSpeak</h3>
+                    <div class="team">Team AccessAll</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Real-time sign language translation.</p>
+                    <button class="vote-btn" onclick="vote(this)">❤️ Vote for This Project</button>
+                </div>
+                <div class="vote-card reveal">
+                    <h3>WaterWatch</h3>
+                    <div class="team">Team Aqua</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">IoT water quality monitoring system.</p>
+                    <button class="vote-btn" onclick="vote(this)">❤️ Vote for This Project</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+                <p>Everything you need to know about TechFest 2026.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">What is TechFest?</button>
+                    <div class="faq-answer">TechFest is a one-day student technology and innovation festival combining inspiring talks, hands-on workshops, project showcases, tech challenges, and an awards ceremony. It's designed to bring together students, developers, entrepreneurs, and technology professionals.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">Who can participate?</button>
+                    <div class="faq-answer">TechFest is open to all secondary school and early university students with an interest in technology. Whether you're a complete beginner or an experienced developer, there's something for you.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">Do I need coding experience?</button>
+                    <div class="faq-answer">Not at all! We have workshops and activities for every skill level, from absolute beginners to advanced developers. Many attendees come with no prior coding experience.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">Can I bring a project I've already built?</button>
+                    <div class="faq-answer">Yes! In fact, we encourage it. The Project Expo is designed for students to showcase work they've already completed. Your project should be substantially complete before the event.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">Can I participate individually or do I need a team?</button>
+                    <div class="faq-answer">Both! You can participate as an individual or as part of a team. For the Project Expo, teams of up to 4 members are allowed. For challenges, you can compete solo or in teams.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">What should I bring?</button>
+                    <div class="faq-answer">Bring your laptop, charger, notebook, and enthusiasm. If you're showcasing a project, bring any additional hardware or materials you need for your demo.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">Are workshops free?</button>
+                    <div class="faq-answer">Yes! All workshops, challenges, and activities at TechFest are completely free for registered attendees.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">How does judging work?</button>
+                    <div class="faq-answer">Projects are evaluated by a panel of industry professionals based on innovation (20%), problem/purpose (20%), technical achievement (20%), design & UX (15%), impact/potential (15%), and presentation (10%).</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">How does People's Choice voting work?</button>
+                    <div class="faq-answer">Each attendee gets one vote for their favorite project. Voting is done through the website. The project with the most votes wins the People's Choice award.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">Where is the event?</button>
+                    <div class="faq-answer">TechFest 2026 is hosted at Nairobi School, Kenya. Detailed directions and campus maps will be shared with registered attendees.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">What happens after I register?</button>
+                    <div class="faq-answer">You'll receive a confirmation email with your registration details, event schedule, and preparation guide. We'll also send updates as the event approaches.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section class="sponsors-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Powered by People Who Believe in <span class="gradient-text">Student Innovation</span></h2>
+                <p>Supported by leading technology companies, universities, and innovation hubs.</p>
+            </div>
+            <div class="sponsors-grid reveal">
+                <div class="sponsor-logo">Google</div>
+                <div class="sponsor-logo">Microsoft</div>
+                <div class="sponsor-logo">Safaricom</div>
+                <div class="sponsor-logo">Andela</div>
+                <div class="sponsor-logo">IBM</div>
+                <div class="sponsor-logo">iHub</div>
+            </div>
+            <div style="text-align: center; margin-top: 48px;">
+                <button class="btn btn-secondary" onclick="openModal('sponsorModal')">Become a Partner</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="reveal">Ready to Build the <span class="gradient-text">Future</span>?</h2>
+            <p class="reveal">One day. Hundreds of ideas. Dozens of projects. One unforgettable experience.</p>
+            <div class="btn-group reveal">
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Register Now</button>
+                <a href="#projects" class="btn btn-secondary">Explore Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">TECH<span style="color: var(--accent-blue);">FEST</span> 2026</div>
+                    <p>Build. Learn. Connect. Create the future.<br>One unforgettable day of technology and innovation.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Event</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#schedule">Schedule</a></li>
+                        <li><a href="#workshops">Workshops</a></li>
+                        <li><a href="#speakers">Speakers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Participate</h4>
+                    <ul>
+                        <li><a href="#projects">Project Expo</a></li>
+                        <li><a href="#challenges">Challenges</a></li>
+                        <li><a href="#awards">Awards</a></li>
+                        <li><a href="#" onclick="openModal('registerModal'); return false;">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@techfest2026.ke">hello@techfest2026.ke</a></li>
+                        <li><a href="#">Nairobi School, Kenya</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter / X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2026 TechFest. All rights reserved.</div>
+                <div>Made with ❤️ by students, for students.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <div class="nav-items">
+            <a href="#home" class="nav-item active">
+                <span class="icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="#schedule" class="nav-item">
+                <span class="icon">📅</span>
+                <span>Schedule</span>
+            </a>
+            <a href="#projects" class="nav-item">
+                <span class="icon">🚀</span>
+                <span>Projects</span>
+            </a>
+            <a href="#challenges" class="nav-item">
+                <span class="icon">⚡</span>
+                <span>Challenges</span>
+            </a>
+            <a href="#faq" class="nav-item">
+                <span class="icon">⋯</span>
+                <span>More</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Registration Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+            <div id="registerFormContent">
+                <div class="step-indicator">
+                    <div class="step-dot active" id="step1">1</div>
+                    <div class="step-dot" id="step2">2</div>
+                    <div class="step-dot" id="step3">3</div>
+                    <div class="step-dot" id="step4">4</div>
+                </div>
+                <h2>Register for TechFest</h2>
+                <p class="modal-subtitle">Join us for the biggest student technology event of the year.</p>
+
+                <div class="form-step active" id="formStep1">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" id="regName">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@school.edu" id="regEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Grade / Form</label>
+                        <select id="regGrade">
+                            <option value="">Select your grade</option>
+                            <option value="9">Form 1 / Grade 9</option>
+                            <option value="10">Form 2 / Grade 10</option>
+                            <option value="11">Form 3 / Grade 11</option>
+                            <option value="12">Form 4 / Grade 12</option>
+                            <option value="uni">University / College</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>School</label>
+                        <input type="text" placeholder="Your school name" id="regSchool">
+                    </div>
+                </div>
+
+                <div class="form-step" id="formStep2">
+                    <div class="form-group">
+                        <label>What interests you? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Artificial Intelligence</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Web Development</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Cybersecurity</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Game Development</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Entrepreneurship</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>UI/UX Design</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Hardware / IoT</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Data Science</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-step" id="formStep3">
+                    <div class="form-group">
+                        <label>Experience Level</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="radio" name="experience" value="beginner"> <span>🟢 Beginner — Little or no coding experience</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="radio" name="experience" value="intermediate"> <span>🟡 Intermediate — Some programming knowledge</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="radio" name="experience" value="advanced"> <span>🔴 Advanced — Experienced developer</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Workshops (Optional)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Your First Website</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Introduction to Python</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>Build a Full-Stack App</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> <span>AI & LLM APIs</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-step" id="formStep4">
+                    <div class="success-message">
+                        <div class="icon">🎉</div>
+                        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 12px;">You're Registered!</h3>
+                        <p style="color: var(--text-secondary);">Welcome to TechFest 2026. We've sent a confirmation to your email with all the details.</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 16px;">Registration ID: <span style="color: var(--accent-blue); font-family: monospace;">TF26-8X9K2M</span></p>
+                    </div>
+                </div>
+
+                <div class="form-nav" id="formNav">
+                    <button class="btn btn-secondary" onclick="prevStep()" id="prevBtn" style="visibility: hidden;">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()" id="nextBtn">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Modal -->
+    <div class="modal-overlay" id="questionModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('questionModal')">×</button>
+            <h2>Submit a Question</h2>
+            <p class="modal-subtitle">Have a question for our industry panel? Submit it here.</p>
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Your Question</label>
+                <textarea placeholder="What would you like to ask the panel?"></textarea>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('questionModal')">Submit Question</button>
+        </div>
+    </div>
+
+    <!-- Sponsor Modal -->
+    <div class="modal-overlay" id="sponsorModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('sponsorModal')">×</button>
+            <h2>Become a Partner</h2>
+            <p class="modal-subtitle">Support the next generation of technology innovators.</p>
+            <div class="form-group">
+                <label>Organization Name</label>
+                <input type="text" placeholder="Your company or organization">
+            </div>
+            <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" placeholder="partnerships@company.com">
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Tell us about your organization and how you'd like to partner with TechFest."></textarea>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('sponsorModal')">Send Inquiry</button>
+        </div>
+    </div>
+
+    <script>
+        // ========================
+        // EVENT CONFIGURATION
+        // ========================
+        const EVENT_CONFIG = {
+            eventDate: new Date('2026-03-15T08:00:00+03:00'), // March 15, 2026, 8:00 AM EAT
+            eventEndDate: new Date('2026-03-15T18:00:00+03:00'), // 6:00 PM EAT
+            eventName: 'TechFest 2026',
+            venue: 'Nairobi School, Kenya'
+        };
+
+        // ========================
+        // PARTICLES
+        // ========================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            const particleCount = window.innerWidth < 768 ? 15 : 30;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                particle.style.animation = `float ${Math.random() * 6 + 4}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ========================
+        // NAVBAR SCROLL
+        // ========================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========================
+        // MOBILE NAV
+        // ========================
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // ========================
+        // COUNTDOWN
+        // ========================
+        function updateCountdown() {
+            const now = new Date();
+            const diff = EVENT_CONFIG.eventDate - now;
+            const endDiff = EVENT_CONFIG.eventEndDate - now;
+
+            const countdownContainer = document.getElementById('countdownContainer');
+            const liveNow = document.getElementById('liveNow');
+            const eventBanner = document.getElementById('eventBanner');
+
+            if (diff <= 0 && endDiff > 0) {
+                // Event is live
+                if (countdownContainer) countdownContainer.style.display = 'none';
+                if (liveNow) liveNow.classList.add('active');
+                if (eventBanner) eventBanner.classList.add('active');
+                return;
+            } else if (endDiff <= 0) {
+                // Event ended
+                if (countdownContainer) {
+                    countdownContainer.innerHTML = '<p class="countdown-label">Thank You for Being Part of TechFest 2026</p><p style="color: var(--text-secondary); margin-top: 16px;">See you next year!</p>';
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ========================
+        // SCROLL REVEAL
+        // ========================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ========================
+        // ANIMATED COUNTERS
+        // ========================
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-item .number').forEach(el => counterObserver.observe(el));
+
+        function animateCounter(el, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target + (target > 10 ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // ========================
+        // WORKSHOP FILTER
+        // ========================
+        function filterWorkshops(level, btn) {
+            document.querySelectorAll('.workshop-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.workshop-card').forEach(card => {
+                if (level === 'all' || card.dataset.level === level) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.style.opacity = '1', 10);
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        }
+
+        // ========================
+        // PROJECT FILTER
+        // ========================
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.project-filter').forEach(f => f.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.style.opacity = '1', 10);
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        }
+
+        // ========================
+        // FAQ TOGGLE
+        // ========================
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // ========================
+        // VOTING
+        // ========================
+        let hasVoted = false;
+        function vote(btn) {
+            if (hasVoted) {
+                alert('You have already cast your vote!');
+                return;
+            }
+            hasVoted = true;
+            btn.classList.add('voted');
+            btn.textContent = '✓ Vote Recorded';
+            document.querySelectorAll('.vote-btn').forEach(b => {
+                if (b !== btn) {
+                    b.style.opacity = '0.5';
+                    b.style.cursor = 'not-allowed';
+                }
+            });
+        }
+
+        // ========================
+        // MODALS
+        // ========================
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // ========================
+        // REGISTRATION FORM STEPS
+        // ========================
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateStepIndicators() {
+            for (let i = 1; i <= totalSteps; i++) {
+                const dot = document.getElementById('step' + i);
+                if (i < currentStep) {
+                    dot.classList.add('completed');
+                    dot.classList.remove('active');
+                    dot.textContent = '✓';
+                } else if (i === currentStep) {
+                    dot.classList.add('active');
+                    dot.classList.remove('completed');
+                    dot.textContent = i;
+                } else {
+                    dot.classList.remove('active', 'completed');
+                    dot.textContent = i;
+                }
+            }
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('formStep' + step).classList.add('active');
+            document.getElementById('prevBtn').style.visibility = step === 1 ? 'hidden' : 'visible';
+            document.getElementById('nextBtn').textContent = step === totalSteps ? 'Done' : 'Continue';
+            if (step === totalSteps) {
+                document.getElementById('formNav').style.display = 'none';
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateStepIndicators();
+                showStep(currentStep);
+            } else {
+                closeModal('registerModal');
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepIndicators();
+                showStep(currentStep);
+                document.getElementById('formNav').style.display = 'flex';
+            }
+        }
+
+        // ========================
+        // MOBILE BOTTOM NAV ACTIVE STATE
+        // ========================
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.mobile-bottom-nav .nav-item');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // ========================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ========================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
